@@ -29,7 +29,7 @@ form.addEventListener('submit', async event => {
   try {
     const response = await fetch(endpoint, { method: 'POST', body: data, signal: AbortSignal.timeout(30000) });
     const result = await response.json();
-    if (!response.ok || result.ok !== true || result.form !== 'info') throw new Error();
+    if (!response.ok || result.ok !== true || (result.form !== undefined && result.form !== 'info')) throw new Error();
   } catch {
     statusMessage.textContent = 'Не успяхме да потвърдим регистрацията. Провери данните и опитай отново.';
     button.disabled = false;
