@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/info", "destination": "/info/index.html" },
+    { "source": "/info/", "destination": "/info/index.html" },
     {
       "source": "/georgiochkov",
       "destination": "/georgiochkov/index.html"

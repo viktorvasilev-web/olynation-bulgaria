@@ -1,0 +1,54 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #041712;
+  color: #fffaf0;
+  font: 16px/1.45 system-ui, sans-serif;
+}
+main { max-width: 1280px; margin: auto; background: #09251e }
+header {
+  background: linear-gradient(transparent 27%, #031912ed), url(/info/family.jpg) center 35% / cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(240px, 71vw, 390px);
+  padding: 18px 6%;
+}
+header p {
+  margin: 0;
+  font-weight: 650;
+  font-size: 14px;
+  text-shadow: 0 1px 5px #000;
+}
+h1 { margin: 0; font: 500 clamp(31px, 8vw, 56px)/1.02 Georgia, serif }
+em { color: #ffda92 }
+form { padding: 22px 6% 32px; align-self: center }
+h2 { font-size: 1.3rem; margin: 0 }
+form p { margin: 6px 0 16px; color: #c3d6cd }
+label { display: block; margin: 12px 0; font-size: 14px; font-weight: 600 }
+small { font: inherit; color: #bfd2c9; font-weight: 400 }
+input, button {
+  width: 100%;
+  display: block;
+  padding: 12px;
+  margin-top: 5px;
+  border: 1px solid #57756a;
+  border-radius: 10px;
+  background: #051d17;
+  color: inherit;
+  font: 16px system-ui, sans-serif;
+}
+:focus-visible { outline: 2px solid #ffda92; outline-offset: 2px }
+.consent { display: flex; gap: 10px; font-weight: 400; color: #d3e2da; cursor: pointer; margin: 18px 0 }
+input[type=checkbox] { flex: 0 0 20px; height: 20px; margin: 0; accent-color: #84e2a8 }
+button { background: #ffda92; color: #08251d; font-weight: 750; cursor: pointer; min-height: 52px }
+button:hover { background: #ffe5b4 }
+button:disabled { opacity: .7; cursor: wait }
+[role=status] { color: #ffd1bc; margin-top: 8px }
+@media (min-width: 860px) {
+  body { min-height: 100svh; display: grid; align-items: center; padding: 3vw }
+  main { display: grid; grid-template-columns: 56% 44%; border-radius: 24px; overflow: hidden }
+  header { padding: 36px 7%; min-height: 670px; background-position: 76% center }
+  form { padding: 38px 10% }
+  h2 { font-size: 1.75rem; line-height: 1.15 }
+}

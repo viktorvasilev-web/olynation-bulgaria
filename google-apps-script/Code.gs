@@ -48,15 +48,23 @@ function doPost(event) {
       return registerBregalnitsaGuest(data, source, interest, partner);
     }
 
-    if (!name || !phone || !email || !consent) {
+    const info = data.form === 'info';
+    if (!name || !email || !consent || (!info && !phone)) {
       return jsonResponse({ ok: false, error: 'Missing required fields' });
+    }
+    if (info && (!isValidEmail(email) || consent !== 'on' ||
+        !/^\p{L}/u.test(name) || /^[=+@-]/.test(email) ||
+        (phone && !/^\+?\d{7,15}$/.test(phone)) || partner !== 'viktor' ||
+        source !== 'https://www.oly.bg/info')) {
+      return jsonResponse({ ok: false });
     }
 
     const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-    let sheet = spreadsheet.getSheetByName(CONTACTS_SHEET);
+    const sheetName = info ? 'Бизнес запитвания' : CONTACTS_SHEET;
+    let sheet = spreadsheet.getSheetByName(sheetName);
 
     if (!sheet) {
-      sheet = spreadsheet.insertSheet(CONTACTS_SHEET);
+      sheet = spreadsheet.insertSheet(sheetName);
       sheet.appendRow(['Дата', 'Име', 'Телефон', 'Имейл', 'Съгласие', 'Източник', 'Партньор']);
       sheet.setFrozenRows(1);
     }
@@ -65,7 +73,7 @@ function doPost(event) {
       sheet.getRange(1, 7).setValue('Партньор');
     }
 
-    sheet.appendRow([new Date(), name, phone, email, 'Да', source, partner]);
+    sheet.appendRow([new Date(), name, info && phone ? "'" + phone : phone, email, 'Да', source, partner]);
 
     try {
       sendNotificationEmail({
@@ -80,7 +88,7 @@ function doPost(event) {
       console.error('Email notification failed: ' + mailError);
     }
 
-    return jsonResponse({ ok: true });
+    return jsonResponse(info ? { ok: true, form: 'info' } : { ok: true });
   } finally {
     lock.releaseLock();
   }
