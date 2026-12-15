@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/statistika", "destination": "/statistika/index.html" },
+    { "source": "/statistika/", "destination": "/statistika/index.html" },
     { "source": "/info", "destination": "/info/index.html" },
     { "source": "/info/", "destination": "/info/index.html" },
     {

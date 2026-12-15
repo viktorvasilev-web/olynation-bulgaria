@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="bg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Статистика · OlyNation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top left,#123e32,transparent 65%),#061a15;color:#faf8ed;font:16px/1.5 system-ui;min-height:100vh}
+main{width:min(1080px,92%);margin:auto;padding:32px 0}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+strong{color:#ffda92;font-size:19px;letter-spacing:.03em}
+h1{font:500 clamp(31px,5vw,47px)/1.1 Georgia,serif;margin:20px 0}
+h2{font-size:18px;margin:0 0 15px}
+p,small,label{color:#bbd1c9;font-size:14px}
+form,article{background:#0d2b24;border:1px solid #295045;border-radius:20px;padding:22px}
+form{margin:12vh auto 0;max-width:430px;padding:30px}
+button,input,select{background:#08211c;color:inherit;border:1px solid #537166;border-radius:10px;padding:11px 14px;font:inherit;min-height:46px;min-width:0}
+button,select{cursor:pointer}
+button:hover{border-color:#ffda92}
+form button,input{display:block;width:100%;margin-top:8px}
+form button{background:#ffda92;color:#08211c;font-weight:700;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+b{display:block;font-size:35px;color:#ffda92;font-variant-numeric:tabular-nums}
+.line{margin:13px 0 5px;font-size:14px}
+.line span:last-child{flex:none;color:#b1edcc;font-weight:600}
+meter{width:100%;height:13px;accent-color:#83d5ac}
+nav{flex-wrap:wrap}
+[hidden]{display:none}
+@media(max-width:670px){.grid{grid-template-columns:1fr}article,form{padding:18px}form{margin-top:7vh}main{padding-top:18px}nav{gap:6px}nav>*{font-size:14px}}
+</style>
+<main>
+<header><strong>OlyNation</strong><button hidden id="logout">Изход</button></header>
+<form>
+<h1>Статистика</h1>
+<input type="hidden" name="username" autocomplete="username" value="OlyNation">
+<label>Парола за таблото<input type="password" id="pass" autocomplete="current-password" required></label>
+<button>Вход →</button><p role="alert"></p>
+</form>
+<section hidden>
+<h1>Бизнес фуния</h1>
+<nav><select aria-label="Период"><option value="1">Днес</option><option value="7" selected>Последни 7 дни</option><option value="30">Последни 30 дни</option></select><button id="refresh">Обнови</button></nav>
+<p role="status"></p><div class="grid"></div>
+<small>Периодите включват днес по софийско време. Един браузър може да има няколко преглеждания. Блокираната статистика не влиза в отчетите.</small>
+</section>
+</main>
+<script src="/statistika/dashboard.js"></script>
+</html>
