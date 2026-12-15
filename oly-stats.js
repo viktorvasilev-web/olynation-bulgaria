@@ -21,23 +21,23 @@
   if (page === '/info' && localStorage.getItem('oly-info-registered')) return;
   const panel = document.createElement('div');
   panel.style.cssText = 'background:#10372e;color:#fff;padding:12px 16px;font:14px/1.4 system-ui;text-align:center;border-radius:12px;margin:10px auto;max-width:560px';
-  panel.innerHTML = 'Разрешаваш ли на PostHog да измерва посещения, кликове и гледане на видеа с произволен идентификатор в този браузър? Не изпращаме данните от формата. <a style="color:#ffda92" href="https://posthog.com/privacy" target="_blank" rel="noreferrer">Поверителност</a><br><button type="button">Приемам</button><button type="button">Отказвам</button>';
+  panel.innerHTML = 'С твое съгласие PostHog отчита посещения, кликове и гледане на видеа чрез случаен идентификатор в браузъра. <a style="color:#ffda92" href="https://posthog.com/privacy" target="_blank" rel="noreferrer">Поверителност</a><br><button type="button">Приемам</button><button type="button">Отказвам</button>';
   const settings = document.createElement('button');
   settings.type = 'button';
   settings.textContent = 'Настройки за статистика';
   settings.style.cssText = 'display:block;width:auto;margin:8px auto;padding:10px;min-height:0;background:transparent;color:#bfd2c9;font:13px system-ui;text-decoration:underline;border:0;cursor:pointer';
   const container = page === '/info' ? document.querySelector('form') : document.body;
-  container.prepend(panel);
-  container.append(settings);
+  panel.id = "oly-statistics";
+  panel.hidden = true;
+  settings.setAttribute("aria-controls", panel.id);
+  settings.setAttribute("aria-expanded", "false");
+  container.append(settings, panel);
   settings.onclick = () => {
-    panel.hidden = false;
-    panel.scrollIntoView({block:'center'});
-    panel.querySelector('button').focus();
+    panel.hidden = !panel.hidden;
+    settings.setAttribute("aria-expanded", String(!panel.hidden));
+    if (!panel.hidden) panel.scrollIntoView({block:"nearest"});
   };
   function apply(value) {
-    panel.hidden = !!value;
-    settings.hidden = !value;
-    settings.style.display = value ? 'block' : 'none';
     visitor = value && value !== 'no' ? value : null;
     if (visitor && !viewed) {
       viewed = true;
@@ -50,6 +50,8 @@
       const value = i ? 'no' : visitor || crypto.randomUUID();
       localStorage.setItem(key, value);
       apply(value);
+      settings.click();
+      settings.focus();
     };
   });
   apply(choice);
