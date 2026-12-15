@@ -1,13 +1,22 @@
 (() => {
   const page = location.pathname.replace(/\/(index\.html)?$/, '');
   if (!['/info', '/viktorvasilev'].includes(page) || !['oly.bg','www.oly.bg'].includes(location.hostname)) return;
-  // Count page loads without linking different pages or returning browsers.
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  let visitor;
   try {
-    if (localStorage.getItem('oly-analytics-choice') === 'no') return;
+    const choice = localStorage.getItem('oly-analytics-choice');
+    if (choice === 'no') return;
     if (page === '/info' && localStorage.getItem('oly-info-registered')) return;
+    // Earlier opt-ins already have a browser UUID. Keep it separate from the choice.
+    const key = 'oly-visitor-id';
+    const existing = localStorage.getItem(key) || choice;
+    if (/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(existing)) {
+      visitor = existing;
+    } else {
+      visitor = crypto.randomUUID();
+      localStorage.setItem(key, visitor);
+    }
   } catch { return; }
-  const visitor = crypto.randomUUID();
   function track(event, extra = {}) {
     const properties = {
       $current_url: location.origin + page, $pathname: page, $host: location.hostname,
