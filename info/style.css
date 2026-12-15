@@ -26,7 +26,7 @@ form { padding: 22px 6% 32px; align-self: center }
 h2 { font-size: 1.3rem; margin: 0 }
 form p { margin: 6px 0 16px; color: #c3d6cd }
 label { display: block; margin: 12px 0; font-size: 14px; font-weight: 600 }
-small { font: inherit; color: #bfd2c9; font-weight: 400 }
+label span { color: #ff6262 }
 input, button {
   width: 100%;
   display: block;

@@ -17,9 +17,9 @@
     <form method="post">
       <h2>Как да започнеш с OlyLife?</h2>
       <p>Попълни данните си, за да видиш как работи партньорската програма.</p>
-      <label>Име и фамилия<input name="name" autocomplete="name" required maxlength="100" pattern="\p{L}.*"></label>
-      <label>Имейл<input name="email" type="email" autocomplete="email" required maxlength="254" pattern=".+@.+\..+"></label>
-      <label>Телефон <small>(по желание)</small><input name="phone" type="tel" autocomplete="tel" maxlength="24"></label>
+      <label>Име и фамилия <span aria-hidden="true">*</span><input name="name" autocomplete="name" required maxlength="100" pattern="\p{L}.*"></label>
+      <label>Имейл <span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" required maxlength="254" pattern=".+@.+\..+"></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="24"></label>
       <label class="consent"><input type="checkbox" name="consent" required>Съгласен/на съм Виктор Василев да използва данните ми за връзка с мен относно партньорството.</label>
       <button disabled>Искам да науча повече →</button>
       <div role="status"></div>
