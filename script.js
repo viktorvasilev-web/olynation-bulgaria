@@ -141,6 +141,13 @@ function loadBanner(now = new Date()) {
   const monday = new Date(Date.UTC(value('year'), value('month') - 1, value('day')));
   monday.setUTCDate(monday.getUTCDate() + (8 - monday.getUTCDay()) % 7);
 
+  // Holiday break: skip December 21 and 28, then resume on January 4, 2027.
+  const holidayStart = Date.UTC(2026, 11, 21);
+  const holidayEnd = Date.UTC(2027, 0, 4);
+  if (monday.getTime() >= holidayStart && monday.getTime() < holidayEnd) {
+    monday.setTime(holidayEnd);
+  }
+
   const month = new Intl.DateTimeFormat('bg-BG', {
     timeZone: 'UTC', month: 'long',
   }).format(monday).toLocaleUpperCase('bg-BG');
