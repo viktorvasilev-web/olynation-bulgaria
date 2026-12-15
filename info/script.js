@@ -1,5 +1,5 @@
 const form = document.querySelector('form');
-const button = form.querySelector('button');
+const button = form.querySelector('button:not([type])');
 const statusMessage = form.querySelector('[role=status]');
 const destination = '/viktorvasilev';
 const registrationKey = 'oly-info-registered';
@@ -38,6 +38,7 @@ form.addEventListener('submit', async event => {
   try {
     localStorage.setItem(registrationKey, '1');
   } catch { /* Continue even if storage is unavailable. */ }
+  window.dispatchEvent(new Event("oly:registered"));
   location.replace(destination);
 });
 button.disabled = false;
